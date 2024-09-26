@@ -13,12 +13,25 @@ El desafío radica en diseñar un sistema automatizado que permita monitorear co
 
 Este tipo de monitoreo es esencial en la industria química y otras industrias donde se manejan fluidos peligrosos o costosos. La implementación de este sistema ayuda a reducir el riesgo de accidentes, minimizar pérdidas, optimizar el uso de recursos y mejorar la seguridad operativa en las plantas. El uso de tecnologías como CODESYS para la simulación y OPENPLC para la validación con equipos reales es clave para garantizar que el sistema sea fiable y adecuado para un entorno industrial.
 
+## Acta De Reunion
+
+
+
 ## Desarrollo De La Solucion
 
 ![Imagen W3 2](https://github.com/user-attachments/assets/98c135fa-8f83-4dc4-a443-c07c3143376c)
 
 Desde un principio nos enfocamos en 
 
-## Analisis & Resultados
+## Resultados
+
+
+
+## Analisis De Los Resultados
+
+
+
 
 ## Conclusiones
+
+
