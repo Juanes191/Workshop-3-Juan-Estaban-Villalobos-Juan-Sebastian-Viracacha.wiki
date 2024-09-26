@@ -21,7 +21,17 @@ Este tipo de monitoreo es esencial en la industria química y otras industrias d
 
 ![Imagen W3 2](https://github.com/user-attachments/assets/98c135fa-8f83-4dc4-a443-c07c3143376c)
 
-Desde un principio nos enfocamos en 
+Nuestra solucion se enfoco en el uso de los sensores que estan al aldo del tanque donde se establecen ciertos rangos o niveles del liquido dependiendo de la concentracion de dicho liquido logrando detectar todos estos niveles lo cual es importante para el control del proceso. 
+
+Por lo tanto establecimos las variables dentro del proceso:
+
+* H1 - Nivel Correcto: Cuando el nivel de líquido está entre los sensores B1 y B2, el sistema considera que el tanque está en un estado óptimo de llenado, sin necesidad de intervención.
+* H2 - Nivel Demasiado Bajo: Si el nivel de líquido está por debajo del sensor B2 pero por encima de B1, el sistema emite una alerta indicando que el nivel es demasiado bajo y debe llenarse.
+* H3 - Nivel Demasiado Alto: Si el líquido alcanza el sensor B3, se considera que el nivel es demasiado alto, activando una alerta que puede detener el proceso de llenado para evitar el desbordamiento.
+* H4 - Tanque Vacío: Cuando el sensor B1 detecta que no hay líquido en el tanque, se activa el estado de "tanque vacío", lo que indica que es necesario iniciar el proceso de llenado inmediatamente.
+* H5 - Error: Un error se genera si hay una discrepancia en las señales, por ejemplo, si B1 y B3 están activados simultáneamente, lo que es físicamente imposible y sugeriría un mal funcionamiento del sistema.
+
+Ya con estas variables definidas vamos a hacer uso de CODESYS y OPENPLC para po
 
 ## Resultados
 
