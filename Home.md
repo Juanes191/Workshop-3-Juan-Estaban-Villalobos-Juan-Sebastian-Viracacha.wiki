@@ -33,9 +33,11 @@ Por lo tanto establecimos las variables dentro del proceso:
 
 Al definir estas variales y como es su funcioanmiento dentro del proceso y sus involucraciones, realizamos la tabla de verdad tomando como variables de entrada B1, B2, B3 y como variables de salida H1,H2,H3,H4 y H5:
 
+![Tabla de verdad W3](https://github.com/user-attachments/assets/2bcd5468-f3e2-49a8-8447-3715ee390bb5)
+
 A partir de la tabla de verdad usamos Mapas de Karnaught para poder simplificar y hacer un circuito mas ameno al proceso:
 
-
+![Mapas Karnau](https://github.com/user-attachments/assets/de958e59-33ae-4d41-bb0b-ca62e1819ae7)
 
 Tomando en cuenta las simplificaciones realizadas con los Mapas de Karnaught se establceio el siguiente circuito:
 
