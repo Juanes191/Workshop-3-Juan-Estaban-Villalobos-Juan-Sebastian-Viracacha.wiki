@@ -31,7 +31,22 @@ Por lo tanto establecimos las variables dentro del proceso:
 * H4 - Tanque Vacío: Cuando el sensor B1 detecta que no hay líquido en el tanque, se activa el estado de "tanque vacío", lo que indica que es necesario iniciar el proceso de llenado inmediatamente.
 * H5 - Error: Un error se genera si hay una discrepancia en las señales, por ejemplo, si B1 y B3 están activados simultáneamente, lo que es físicamente imposible y sugeriría un mal funcionamiento del sistema.
 
-Ya con estas variables definidas vamos a hacer uso de CODESYS y OPENPLC para po
+Al definir estas variales y como es su funcioanmiento dentro del proceso y sus involucraciones, realizamos la tabla de verdad tomando como variables de entrada B1, B2, B3 y como variables de salida H1,H2,H3,H4 y H5:
+
+A partir de la tabla de verdad usamos Mapas de Karnaught para poder simplificar y hacer un circuito mas ameno al proceso:
+
+
+
+Tomando en cuenta las simplificaciones realizadas con los Mapas de Karnaught se establceio el siguiente circuito:
+
+![Circuito W3](https://github.com/user-attachments/assets/d690c748-b7cc-4716-8867-f331b2b4ee11)
+
+Haciendo uso de este circuito que generamos para poder hacer uso de herramientas como CODESYS o OpenPLC transformamos este circito a un diagrama ladder:
+
+![Diagrama Ladder W3](https://github.com/user-attachments/assets/a92465f3-34a9-457e-a882-b282be17fa19)
+
+
+Ya con todo esto realizado, en especial el diagrama ladder el cual es el que  nos da paso a la logic aen PLC, hicimos uso de CODESYS la cual es una plataforma de desarrollo de automatización que permite diseñar, simular y programar sistemas de control en un entorno virtual con la cual realizamo nuestra simulacion con la cual nos podemos basar para realziar nuestro protitipado. Ademas la herramineta CODESYS tambein hicimos uso de OpenPLC herramienta con la cual pudimos corroborar el correcto funcionamiento de nuestra solucion.
 
 ## Resultados
 
