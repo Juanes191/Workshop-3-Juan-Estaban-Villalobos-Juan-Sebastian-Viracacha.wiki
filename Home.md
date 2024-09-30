@@ -53,7 +53,10 @@ Ya con todo esto realizado, en especial el diagrama ladder el cual es el que  no
 ## Resultados
 Para llevar a cabo la simulación del sistema de monitoreo de niveles en el tanque químico, utilizamos la plataforma CODESYS, que nos permitió diseñar y probar la lógica de control del proceso en un entorno virtual antes de implementarlo en hardware real. En CODESYS, creamos un diagrama ladder simplificado a partir de los mapas de Karnaugh, que reflejaba la lógica de los sensores y las alertas correspondientes. Además, diseñamos una interfaz Hombre-Máquina (HMI) visual, que proporcionaba una representación en tiempo real del estado del tanque, mostrando los niveles de líquido y generando alertas visuales y sonoras cuando se alcanzaban los límites predefinidos. Esta simulación permitió validar la funcionalidad del sistema y hacer ajustes necesarios para asegurar un comportamiento óptimo.
 
+
+
 Para validar el sistema con hardware real, empleamos la plataforma OpenPLC, que permitió traducir la lógica de control del sistema a un entorno físico utilizando un Arduino UNO. OpenPLC facilitó la programación del circuito, permitiendo controlar los estados del tanque en función de las señales de los sensores conectados al Arduino. A través de OpenPLC, también logramos solucionar el desafío de las salidas limitadas del Arduino, reconfigurando una entrada digital como salida. Con esta configuración, el sistema pudo operar correctamente, controlando los LEDs que representaban los diferentes estados del tanque, y validando la funcionalidad completa del sistema en un entorno real.
+
 
  
 Ya habiendo logrado realizar correctamente la simulacion tanto en CODESYS in OpenPLC realizamos el montaje haceindo uso de una protoboard, un arduino UNO, 5 LEDS, un Dip Swithc y jumpers para la conexion de todo el circuito, en este circuito los leds hacen referencia a los disntios estados que definimos al inicio en el plantemaiento de la solución H1-H5 y el Dip Switch hace alución a los tres sensores que monitorean el nivel del agua del tanque B1-B3 y este montaje quedo como se ve en la siguiente imagen:
@@ -62,23 +65,23 @@ Ya habiendo logrado realizar correctamente la simulacion tanto en CODESYS in Ope
 
 Dentro de la funcionalidad se establecieron  vestados que nos dan las 5 salidas del circuito dando solucion a la situacion que trabajamos:
 
-1. Es el estado cuando el nivel del agua esta por debajo del primer sensor por lo que se considera vacio el tanque
+### 1. Es el estado cuando el nivel del agua esta por debajo del primer sensor por lo que se considera vacio el tanque
 
 ![Circuito Tanque Vacio](https://github.com/user-attachments/assets/3954dde2-97df-464d-b21d-aabb500cd87a)
 
-2. Es el estado cuando el nivel del agua en el tanque es demasiado bajo y solo se enciende el primer sensor
+### 2. Es el estado cuando el nivel del agua en el tanque es demasiado bajo y solo se enciende el primer sensor
 
 ![Circuito Tanque Primer sensor](https://github.com/user-attachments/assets/d7dde0ac-1e37-40a5-9778-da40f331f792)
 
-3. Es el estado donde el nivel del agua es el optimo o el correcto por lo que esta entre el sensor 1 y el dos y el nivel del agua llega al segundo sensor
+### 3. Es el estado donde el nivel del agua es el optimo o el correcto por lo que esta entre el sensor 1 y el dos y el nivel del agua llega al segundo sensor
 
 ![Circuito Tanque Segundo sensor](https://github.com/user-attachments/assets/d103d036-3515-4b16-9a4e-09c631a45d3c)
 
-4. En este estado es cuando el nivel del agua es demasiado alto por lo que el nivel del agua llega al tercer sensor
+### 4. En este estado es cuando el nivel del agua es demasiado alto por lo que el nivel del agua llega al tercer sensor
 
 ![Circuito Tanque Tercer sensor sensor](https://github.com/user-attachments/assets/dc3b66ca-5ae6-488e-9174-ebb66268c9ca)
 
-5. Este estado es cuando hay un error ya que no hay posibilidad de que los sensores 1 y 3 esten prendidos si el 2 esta apagado o que el tres este prendido si el 1 y 2 estan apagados estosn son ya errores en los sensores
+### 5. Este estado es cuando hay un error ya que no hay posibilidad de que los sensores 1 y 3 esten prendidos si el 2 esta apagado o que el tres este prendido si el 1 y 2 estan apagados estosn son ya errores en los sensores
 
 ![Circuito Tanque Error](https://github.com/user-attachments/assets/4cb3c13c-588e-430a-85ef-3c7f6dbfbe43)
 
@@ -90,11 +93,12 @@ Como se puede apreciar en cada imagen hay que tener presente que el dip esta fun
 
 La solución implementada para el monitoreo de los niveles de líquido en el tanque químico mediante CODESYS y OPENPLC resultó ser efectiva y funcional. El uso de simulaciones para comprobar el funcionamiento previo a la implementación física permitió identificar y corregir posibles errores antes del montaje. A continuación, se detallan los puntos clave de los resultados obtenidos:
 
-Funcionamiento del Sistema en la Simulación:
+### Funcionamiento del Sistema en la Simulación:
 
 En la simulación de CODESYS, se comprobó que el sistema responde correctamente a las variaciones en los niveles de líquido simulados en el tanque. Los diferentes estados del tanque fueron monitoreados en tiempo real, y las alertas correspondientes se activaron de manera adecuada al alcanzar los umbrales predeterminados (nivel demasiado bajo, nivel correcto, nivel demasiado alto).
 La implementación del diagrama ladder en OPENPLC permitió corroborar que la lógica diseñada era válida para un entorno industrial real, donde los sensores y actuadores trabajan en conjunto.
-Comportamiento del Sistema en el Montaje Físico:
+
+### Comportamiento del Sistema en el Montaje Físico:
 
 En el montaje físico, utilizando un Arduino UNO y componentes como LEDs y un dip switch, se verificó la funcionalidad de los estados del sistema (H1-H5) tal como se había diseñado en el proceso de simulación. Los LEDs representaron los diferentes estados del tanque (nivel correcto, nivel bajo, nivel alto, tanque vacío, y error), mientras que el dip switch emuló las señales de los sensores.
 El sistema fue capaz de reflejar los estados con precisión al recibir diferentes combinaciones de señales desde el dip switch, lo que confirmó que la lógica de control establecida en la tabla de verdad y simplificada mediante mapas de Karnaugh era consistente.
@@ -105,8 +109,6 @@ El sistema fue capaz de reflejar los estados con precisión al recibir diferente
 El desarrollo del sistema automatizado para el monitoreo de niveles de líquidos en un tanque químico demostró ser una solución eficiente y confiable tanto en simulaciones como en hardware real. La integración de CODESYS permitió realizar simulaciones precisas del comportamiento del sistema, mientras que la validación en hardware utilizando OPENPLC y Arduino confirmó la funcionalidad del diseño en un entorno físico. El sistema fue capaz de detectar con exactitud los diferentes niveles del líquido y activar las alertas correspondientes, además de identificar y gestionar posibles errores en los sensores, garantizando así la seguridad y fiabilidad del proceso.
 
 Ademas de que el uso de herramientas como los mapas de Karnaugh simplificó el diseño lógico, permitiendo una implementación eficiente del circuito en un diagrama ladder, lo que facilitó su traducción a un entorno industrial real. Esta solución no solo es aplicable al monitoreo de líquidos, sino que tiene potencial para otros procesos industriales que requieran control y automatización en tiempo real, destacando la importancia de la validación física para asegurar el éxito en aplicaciones prácticas.
-
-El sistema desarrollado no solo demostró su eficiencia técnica, sino también su capacidad para mejorar la seguridad operativa en entornos industriales. Al garantizar que los niveles del líquido en el tanque se mantengan dentro de los rangos óptimos, se minimizan los riesgos de accidentes, como desbordamientos o vacíos que podrían causar daños al equipo, pérdidas de producto o contaminación. La capacidad del sistema para detectar errores críticos, como la activación simultánea de sensores incompatibles, añade una capa adicional de seguridad, ayudando a prevenir fallos en el proceso que podrían tener consecuencias graves.
 
 Finalmente a pesar de encontrar diversos obstáculos durante el desarrollo del sistema, se logró investigar y dar solución tanto en la simulación como, especialmente, en la parte de hardware. Inicialmente, se planeaba utilizar un ESP32 DEVKIT V1 para implementar el circuito, pero el proyecto no avanzaba como se esperaba debido a problemas con el voltaje insuficiente de 3.3V y dificultades en las conexiones. Esto nos llevó a replantear la estrategia y optar por un Arduino UNO, con el que finalmente conseguimos que el circuito funcionara correctamente.
 
