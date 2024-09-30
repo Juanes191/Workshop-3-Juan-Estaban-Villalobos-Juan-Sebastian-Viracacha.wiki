@@ -54,6 +54,7 @@ Ya con todo esto realizado, en especial el diagrama ladder el cual es el que  no
 
 Ya habiendo logrado realizar correctamente la simulacion tanto en CODESYS in OpenPLC realizamos el montaje haceindo uso de una protoboard, un arduino UNO, 5 LEDS, un Dip Swithc y jumpers para la conexion de todo el circuito, el montaje quedo como se aprecia en la isguiente imagen:
 
+![Circuito Tanque B1](https://github.com/user-attachments/assets/c7392db3-d47d-4dca-96b3-fb3bfab48c93)
 
 
 
