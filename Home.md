@@ -52,6 +52,9 @@ Ya con todo esto realizado, en especial el diagrama ladder el cual es el que  no
 
 ## Resultados
 
+Ya habiendo logrado realizar correctamente la simulacion tanto en CODESYS in OpenPLC realizamos el montaje haceindo uso de una protoboard, un arduino UNO, 5 LEDS, un Dip Swithc y jumpers para la conexion de todo el circuito, el montaje quedo como se aprecia en la isguiente imagen:
+
+
 
 
 ## Analisis De Los Resultados
