@@ -51,7 +51,11 @@ Haciendo uso de este circuito que generamos para poder hacer uso de herramientas
 Ya con todo esto realizado, en especial el diagrama ladder el cual es el que  nos da paso a la logic aen PLC, hicimos uso de CODESYS la cual es una plataforma de desarrollo de automatización que permite diseñar, simular y programar sistemas de control en un entorno virtual con la cual realizamo nuestra simulacion con la cual nos podemos basar para realziar nuestro protitipado. Ademas la herramineta CODESYS tambein hicimos uso de OpenPLC herramienta con la cual pudimos corroborar el correcto funcionamiento de nuestra solucion.
 
 ## Resultados
+Para llevar a cabo la simulación del sistema de monitoreo de niveles en el tanque químico, utilizamos la plataforma CODESYS, que nos permitió diseñar y probar la lógica de control del proceso en un entorno virtual antes de implementarlo en hardware real. En CODESYS, creamos un diagrama ladder simplificado a partir de los mapas de Karnaugh, que reflejaba la lógica de los sensores y las alertas correspondientes. Además, diseñamos una interfaz Hombre-Máquina (HMI) visual, que proporcionaba una representación en tiempo real del estado del tanque, mostrando los niveles de líquido y generando alertas visuales y sonoras cuando se alcanzaban los límites predefinidos. Esta simulación permitió validar la funcionalidad del sistema y hacer ajustes necesarios para asegurar un comportamiento óptimo.
 
+Para validar el sistema con hardware real, empleamos la plataforma OpenPLC, que permitió traducir la lógica de control del sistema a un entorno físico utilizando un Arduino UNO. OpenPLC facilitó la programación del circuito, permitiendo controlar los estados del tanque en función de las señales de los sensores conectados al Arduino. A través de OpenPLC, también logramos solucionar el desafío de las salidas limitadas del Arduino, reconfigurando una entrada digital como salida. Con esta configuración, el sistema pudo operar correctamente, controlando los LEDs que representaban los diferentes estados del tanque, y validando la funcionalidad completa del sistema en un entorno real.
+
+ 
 Ya habiendo logrado realizar correctamente la simulacion tanto en CODESYS in OpenPLC realizamos el montaje haceindo uso de una protoboard, un arduino UNO, 5 LEDS, un Dip Swithc y jumpers para la conexion de todo el circuito, en este circuito los leds hacen referencia a los disntios estados que definimos al inicio en el plantemaiento de la solución H1-H5 y el Dip Switch hace alución a los tres sensores que monitorean el nivel del agua del tanque B1-B3 y este montaje quedo como se ve en la siguiente imagen:
 
 ![Circuito Tanque B1](https://github.com/user-attachments/assets/c7392db3-d47d-4dca-96b3-fb3bfab48c93)
@@ -82,8 +86,7 @@ Como se puede apreciar en cada imagen hay que tener presente que el dip esta fun
 
 ## Analisis De Los Resultados
 
-![Circuito Tanque B1](https://github.com/user-attachments/assets/9462e2ce-f2fb-4858-9eab-1d61c8d2d621)
-
+![Circuito Tanque B2](https://github.com/user-attachments/assets/57da7e66-a204-47d7-8859-c52d4bb605ef)
 
 La solución implementada para el monitoreo de los niveles de líquido en el tanque químico mediante CODESYS y OPENPLC resultó ser efectiva y funcional. El uso de simulaciones para comprobar el funcionamiento previo a la implementación física permitió identificar y corregir posibles errores antes del montaje. A continuación, se detallan los puntos clave de los resultados obtenidos:
 
@@ -99,4 +102,12 @@ El sistema fue capaz de reflejar los estados con precisión al recibir diferente
 
 ## Conclusiones
 
+El desarrollo del sistema automatizado para el monitoreo de niveles de líquidos en un tanque químico demostró ser una solución eficiente y confiable tanto en simulaciones como en hardware real. La integración de CODESYS permitió realizar simulaciones precisas del comportamiento del sistema, mientras que la validación en hardware utilizando OPENPLC y Arduino confirmó la funcionalidad del diseño en un entorno físico. El sistema fue capaz de detectar con exactitud los diferentes niveles del líquido y activar las alertas correspondientes, además de identificar y gestionar posibles errores en los sensores, garantizando así la seguridad y fiabilidad del proceso.
 
+Ademas de que el uso de herramientas como los mapas de Karnaugh simplificó el diseño lógico, permitiendo una implementación eficiente del circuito en un diagrama ladder, lo que facilitó su traducción a un entorno industrial real. Esta solución no solo es aplicable al monitoreo de líquidos, sino que tiene potencial para otros procesos industriales que requieran control y automatización en tiempo real, destacando la importancia de la validación física para asegurar el éxito en aplicaciones prácticas.
+
+El sistema desarrollado no solo demostró su eficiencia técnica, sino también su capacidad para mejorar la seguridad operativa en entornos industriales. Al garantizar que los niveles del líquido en el tanque se mantengan dentro de los rangos óptimos, se minimizan los riesgos de accidentes, como desbordamientos o vacíos que podrían causar daños al equipo, pérdidas de producto o contaminación. La capacidad del sistema para detectar errores críticos, como la activación simultánea de sensores incompatibles, añade una capa adicional de seguridad, ayudando a prevenir fallos en el proceso que podrían tener consecuencias graves.
+
+Finalmente a pesar de encontrar diversos obstáculos durante el desarrollo del sistema, se logró investigar y dar solución tanto en la simulación como, especialmente, en la parte de hardware. Inicialmente, se planeaba utilizar un ESP32 DEVKIT V1 para implementar el circuito, pero el proyecto no avanzaba como se esperaba debido a problemas con el voltaje insuficiente de 3.3V y dificultades en las conexiones. Esto nos llevó a replantear la estrategia y optar por un Arduino UNO, con el que finalmente conseguimos que el circuito funcionara correctamente.
+
+Sin embargo, al cambiar a Arduino, surgió un nuevo desafío: el Arduino UNO solo cuenta con 4 salidas digitales, mientras que el sistema necesitaba 5 salidas para cubrir todos los estados de los sensores y las alertas. Para resolver este problema, investigamos posibles soluciones y logramos cambiar la configuración en OpenPLC. Con esta herramienta, pudimos reprogramar uno de los inputs digitales del Arduino para que funcionara como una salida digital, lo que nos permitió cumplir con los requerimientos del proyecto sin necesidad de cambiar el hardware nuevamente. Este proceso de adaptación fue clave para lograr el éxito del sistema, superando las limitaciones técnicas con una solución creativa y eficiente.
