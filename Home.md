@@ -52,11 +52,33 @@ Ya con todo esto realizado, en especial el diagrama ladder el cual es el que  no
 
 ## Resultados
 
-Ya habiendo logrado realizar correctamente la simulacion tanto en CODESYS in OpenPLC realizamos el montaje haceindo uso de una protoboard, un arduino UNO, 5 LEDS, un Dip Swithc y jumpers para la conexion de todo el circuito, el montaje quedo como se aprecia en la isguiente imagen:
+Ya habiendo logrado realizar correctamente la simulacion tanto en CODESYS in OpenPLC realizamos el montaje haceindo uso de una protoboard, un arduino UNO, 5 LEDS, un Dip Swithc y jumpers para la conexion de todo el circuito, en este circuito los leds hacen referencia a los disntios estados que definimos al inicio en el plantemaiento de la solución H1-H5 y el Dip Switch hace alución a los tres sensores que monitorean el nivel del agua del tanque B1-B3 y este montaje quedo como se ve en la siguiente imagen:
 
 ![Circuito Tanque B1](https://github.com/user-attachments/assets/c7392db3-d47d-4dca-96b3-fb3bfab48c93)
 
+Dentro de la funcionalidad se establecieron  vestados que nos dan las 5 salidas del circuito dando solucion a la situacion que trabajamos:
 
+1. Es el estado cuando el nivel del agua esta por debajo del primer sensor por lo que se considera vacio el tanque
+
+![Circuito Tanque Vacio](https://github.com/user-attachments/assets/3954dde2-97df-464d-b21d-aabb500cd87a)
+
+2. Es el estado cuando el nivel del agua en el tanque es demasiado bajo y solo se enciende el primer sensor
+
+![Circuito Tanque Primer sensor](https://github.com/user-attachments/assets/d7dde0ac-1e37-40a5-9778-da40f331f792)
+
+3. Es el estado donde el nivel del agua es el optimo o el correcto por lo que esta entre el sensor 1 y el dos y el nivel del agua llega al segundo sensor
+
+![Circuito Tanque Segundo sensor](https://github.com/user-attachments/assets/d103d036-3515-4b16-9a4e-09c631a45d3c)
+
+4. En este estado es cuando el nivel del agua es demasiado alto por lo que el nivel del agua llega al tercer sensor
+
+![Circuito Tanque Tercer sensor sensor](https://github.com/user-attachments/assets/dc3b66ca-5ae6-488e-9174-ebb66268c9ca)
+
+5. Este estado es cuando hay un error ya que no hay posibilidad de que los sensores 1 y 3 esten prendidos si el 2 esta apagado o que el tres este prendido si el 1 y 2 estan apagados estosn son ya errores en los sensores
+
+![Circuito Tanque Error](https://github.com/user-attachments/assets/4cb3c13c-588e-430a-85ef-3c7f6dbfbe43)
+
+Como se puede apreciar en cada imagen hay que tener presente que el dip esta funcionando como si fueran los sensores de modo que la señal que estas mandas son lo que nos permite verificar en que estado esta el tanque variando segun como esten estas señales.
 
 ## Analisis De Los Resultados
 
