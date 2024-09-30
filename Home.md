@@ -82,7 +82,19 @@ Como se puede apreciar en cada imagen hay que tener presente que el dip esta fun
 
 ## Analisis De Los Resultados
 
+![Circuito Tanque B1](https://github.com/user-attachments/assets/9462e2ce-f2fb-4858-9eab-1d61c8d2d621)
 
+
+La solución implementada para el monitoreo de los niveles de líquido en el tanque químico mediante CODESYS y OPENPLC resultó ser efectiva y funcional. El uso de simulaciones para comprobar el funcionamiento previo a la implementación física permitió identificar y corregir posibles errores antes del montaje. A continuación, se detallan los puntos clave de los resultados obtenidos:
+
+Funcionamiento del Sistema en la Simulación:
+
+En la simulación de CODESYS, se comprobó que el sistema responde correctamente a las variaciones en los niveles de líquido simulados en el tanque. Los diferentes estados del tanque fueron monitoreados en tiempo real, y las alertas correspondientes se activaron de manera adecuada al alcanzar los umbrales predeterminados (nivel demasiado bajo, nivel correcto, nivel demasiado alto).
+La implementación del diagrama ladder en OPENPLC permitió corroborar que la lógica diseñada era válida para un entorno industrial real, donde los sensores y actuadores trabajan en conjunto.
+Comportamiento del Sistema en el Montaje Físico:
+
+En el montaje físico, utilizando un Arduino UNO y componentes como LEDs y un dip switch, se verificó la funcionalidad de los estados del sistema (H1-H5) tal como se había diseñado en el proceso de simulación. Los LEDs representaron los diferentes estados del tanque (nivel correcto, nivel bajo, nivel alto, tanque vacío, y error), mientras que el dip switch emuló las señales de los sensores.
+El sistema fue capaz de reflejar los estados con precisión al recibir diferentes combinaciones de señales desde el dip switch, lo que confirmó que la lógica de control establecida en la tabla de verdad y simplificada mediante mapas de Karnaugh era consistente.
 
 
 ## Conclusiones
