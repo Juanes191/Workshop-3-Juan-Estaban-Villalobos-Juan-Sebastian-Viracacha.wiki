@@ -53,10 +53,12 @@ Ya con todo esto realizado, en especial el diagrama ladder el cual es el que  no
 ## Resultados
 Para llevar a cabo la simulación del sistema de monitoreo de niveles en el tanque químico, utilizamos la plataforma CODESYS, que nos permitió diseñar y probar la lógica de control del proceso en un entorno virtual antes de implementarlo en hardware real. En CODESYS, creamos un diagrama ladder simplificado a partir de los mapas de Karnaugh, que reflejaba la lógica de los sensores y las alertas correspondientes. Además, diseñamos una interfaz Hombre-Máquina (HMI) visual, que proporcionaba una representación en tiempo real del estado del tanque, mostrando los niveles de líquido y generando alertas visuales y sonoras cuando se alcanzaban los límites predefinidos. Esta simulación permitió validar la funcionalidad del sistema y hacer ajustes necesarios para asegurar un comportamiento óptimo.
 
+![CODESYS HMI](https://github.com/user-attachments/assets/c99be7c7-b835-48ec-9eb3-5cc28dacf8d3) ![CODESYS LD](https://github.com/user-attachments/assets/140d2618-b86c-4f84-bf25-b8fd550f287f)
 
 
 Para validar el sistema con hardware real, empleamos la plataforma OpenPLC, que permitió traducir la lógica de control del sistema a un entorno físico utilizando un Arduino UNO. OpenPLC facilitó la programación del circuito, permitiendo controlar los estados del tanque en función de las señales de los sensores conectados al Arduino. A través de OpenPLC, también logramos solucionar el desafío de las salidas limitadas del Arduino, reconfigurando una entrada digital como salida. Con esta configuración, el sistema pudo operar correctamente, controlando los LEDs que representaban los diferentes estados del tanque, y validando la funcionalidad completa del sistema en un entorno real.
 
+![OpenPLC LD](https://github.com/user-attachments/assets/ef9d6ba9-73ef-45a8-9bd9-5f33b215ac52)
 
  
 Ya habiendo logrado realizar correctamente la simulacion tanto en CODESYS in OpenPLC realizamos el montaje haceindo uso de una protoboard, un arduino UNO, 5 LEDS, un Dip Swithc y jumpers para la conexion de todo el circuito, en este circuito los leds hacen referencia a los disntios estados que definimos al inicio en el plantemaiento de la solución H1-H5 y el Dip Switch hace alución a los tres sensores que monitorean el nivel del agua del tanque B1-B3 y este montaje quedo como se ve en la siguiente imagen:
