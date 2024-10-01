@@ -15,6 +15,12 @@ Este tipo de monitoreo es esencial en la industria química y otras industrias d
 
 ## Acta De Reunion
 
+| **Fecha**   | **Descripción** |
+|-------------|-----------------|
+| **23/09/2024** | **División de tareas:** Juan Esteban se encargará de la creación y actualización de la wiki del proyecto y del ensamble físico. Juan Viracachá trabajará en la simulación de procesos utilizando las plataformas CodeSys y OpenPLC. |
+| **26/09/2024** | **Avances en tareas:** Se presentaron los primeros avances de las tareas asignadas. Juan Viracachá compartió el progreso en la simulación de los procesos en CodeSys y OpenPLC, mientras que Juan Esteban actualizó la wiki con información clave del proyecto. |
+| **29/09/2024** | **Problemas con el ensamble:** Se identificaron dificultades en el proceso de ensamble del sistema. Estos problemas afectan el avance del proyecto, por lo que se discutieron posibles soluciones y ajustes necesarios. |
+| **30/09/2024** | **Ensamble final, grabación del video y completación de la wiki:** Se completó el proceso de ensamble, se grabó el video de demostración del funcionamiento del sistema, y se finalizaron los últimos detalles en la wiki. |
 
 
 ## Desarrollo De La Solucion
